@@ -18,6 +18,15 @@ The hosted static Storybook build MUST cap Node old-space at 5 GiB inside
 the existing 7 GiB job container, leaving room for native buffers and build
 workers. The previous 6 GiB heap was killed with exit 137 while rendering
 chunks; this budget correction preserves complete catalog contents and gates.
+Static catalog builds MUST disable Vite's compressed-size reporting. Computing
+gzip sizes for the complete catalog exhausted the 5 GiB heap in PR #55;
+this reporting-only omission preserves emitted assets and all acceptance lanes.
+
+The reconciled maintenance cohort uses Storybook `10.6.8` and
+`@fontsource-variable/source-code-pro@5.3.1`. The root package and lockfile
+changes remain development inputs, with no runtime or public contract change.
+TypeScript 6 is deferred as recorded in `docs/dependency-upgrades.md`;
+compiler and clean-consumer failures remain migration gates.
 
 Notebook's CI and catalog workflows use `actions/checkout@v7`; catalog Node
 setup uses `actions/setup-node@v7`. The Node 24 CI container, frozen installs,

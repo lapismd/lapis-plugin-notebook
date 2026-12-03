@@ -15,6 +15,13 @@ const lockfile = readFileSync(
   "utf8",
 );
 describe("Notebook CI gates", () => {
+  it("does not gzip the complete static catalog just to report sizes", () => {
+    const config = readFileSync(
+      new URL("../.storybook/main.ts", import.meta.url),
+      "utf8",
+    );
+    expect(config).toMatch(/reportCompressedSize:\s*false/);
+  });
   it("keeps automated updates on the registry-pure lock graph", () => {
     expect(npmrc).toMatch(/^ignore-pnpmfile=true\s*$/m);
     expect(lockfile).not.toContain("pnpmfileChecksum:");
