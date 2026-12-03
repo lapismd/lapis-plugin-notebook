@@ -96,6 +96,7 @@ const config: StorybookConfig = {
   },
   viteFinal: async (viteConfig) => {
     const merged = mergeConfig(viteConfig, {
+      build: { reportCompressedSize: false },
       plugins: [
         notebookPackagesPlugin(),
         ...(!process.env.VITEST
