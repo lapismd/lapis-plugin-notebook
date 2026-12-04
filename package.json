@@ -174,7 +174,7 @@
     "storybook": "10.6.8",
     "svelte": "5.56.10",
     "svelte-check": "4.3.1",
-    "tailwindcss": "4.1.12",
+    "tailwindcss": "4.3.5",
     "turbo": "^2.11.10",
     "typescript": "~5.8.3",
     "vite": "6.4.5",
