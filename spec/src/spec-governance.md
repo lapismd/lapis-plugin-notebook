@@ -1,5 +1,9 @@
 # Specification Governance
 
+The Notebook release includes its declared agent skill in the npm artifact
+and signed registry payload. The registry reproduction test compares the
+packaged skill bytes with the owning source.
+
 <!-- dependency-automation-policy -->
 
 Dependency update PRs from the trusted LapisMD App, Dependabot or Renovate MAY skip specification checks using the PR author rather than the rerun actor. Functional checks remain required. The shared `lapismd/dependency-automation` coordinator proposes published first-party npm updates with Changeset release intent where required; it does not merge, publish, sign or deploy. This CI policy changes no runtime or public contract in this chapter.

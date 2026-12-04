@@ -43,6 +43,14 @@ export async function prepareRegistryRelease({ root, inputDir, sourceCommit }) {
   // and supply the registry's standard stylesheet entry from the same bytes.
   if (manifest.id === "lapis-notebook")
     await copyFile(join(inputDir, "app.css"), join(inputDir, "styles.css"));
+  for (const { directory: skillDirectory } of manifest.lapis.contributes
+    ?.agentSkills ?? []) {
+    if (!/^skills\/[a-z][a-z0-9-]{0,63}$/.test(skillDirectory))
+      throw Error("Invalid packaged skill directory");
+    const file = join(skillDirectory, "SKILL.md");
+    await mkdir(join(inputDir, skillDirectory), { recursive: true });
+    await copyFile(join(root, file), join(inputDir, file));
+  }
   const packaged = await packageOfficialPlugin({
     pluginId: manifest.id,
     version: pkg.version,

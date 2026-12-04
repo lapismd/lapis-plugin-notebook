@@ -73,7 +73,8 @@
     "!dist/**/*.story-play.*",
     "manifest.json",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "skills"
   ],
   "sideEffects": [
     "**/*.css"
