@@ -87,6 +87,14 @@
       "metadata.changes",
       "network.connect",
       "events"
-    ]
+    ],
+    "contributes": {
+      "agentSkills": [
+        {
+          "name": "lapis-notebook",
+          "directory": "skills/lapis-notebook"
+        }
+      ]
+    }
   }
 }

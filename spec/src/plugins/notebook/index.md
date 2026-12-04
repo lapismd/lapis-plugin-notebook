@@ -366,3 +366,9 @@ same-version runtime context is a dependency-edge change and remains blocked.
 ```
 
 <!-- dependency-intake:core-development:end -->
+
+## Packaged agent skill
+
+The registry archive and npm package include the `lapis-notebook` skill.
+The manifest declares its package-relative directory through `agentSkills`.
+The host discovers the skill through the vault's enabled plugin installation.
