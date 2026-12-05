@@ -379,3 +379,10 @@ The installable Notebook package declares read-only operations to list saved
 notebooks in one directory and inspect the cell structure and dependency
 diagnostics of a saved notebook. The provider uses the same parser and
 analyzer as Notebook and runs without evaluating document code.
+
+The signed `outputs` operation returns the persisted output for one saved cell
+and identifies the saved note revision and capture time. Missing and cleared
+state are explicit. Outputs are current only when the saved notebook timestamp
+and every cell source hash agree with the capture, and the selected cell is
+complete. Stale comparisons still return the last saved output. The operation
+does not return captured input values or evaluate code.

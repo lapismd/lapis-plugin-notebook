@@ -4,6 +4,7 @@ import type { App, AppDatabaseNotebookState, TFile } from "@lapis-notes/api";
 import type { NotebookOutput } from "../output";
 import type { NotebookSession } from "./notebook-session";
 import type { NotebookCell } from "../model/notebook-cell";
+import { getNotebookCellSourceHash } from "./notebook-source-hash";
 import {
   ensureNotebookId,
   normalizeNotebookId,
@@ -232,17 +233,4 @@ export function isNotebookCellStateReusable(
   }
 
   return state.cells[cell.id]?.sourceHash === getNotebookCellSourceHash(cell);
-}
-
-export function getNotebookCellSourceHash(cell: NotebookCell): string {
-  return stableStringHash(`${cell.lang}\0${cell.source}`);
-}
-
-function stableStringHash(value: string): string {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
 }

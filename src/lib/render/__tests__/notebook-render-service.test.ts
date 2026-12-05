@@ -3,7 +3,7 @@ import { TFile } from "@lapis-notes/api/vault";
 import { parseNotebookDocument } from "../../parse/parse-notebook-document";
 import { NotebookRenderService } from "../notebook-render-service";
 import { NotebookSession } from "../../runtime/notebook-session";
-import { getNotebookCellSourceHash } from "../../runtime/notebook-output-store";
+import { getNotebookCellSourceHash } from "../../runtime/notebook-source-hash";
 import {
   describeExecutionStart,
   resolveExecutionOrder,
