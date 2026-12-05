@@ -12,10 +12,7 @@ const fixture = JSON.parse(
   ),
 );
 const policyBytes = readFileSync(
-  new URL(
-    "../../.github/dependency-automation/canonical-intake.json",
-    import.meta.url,
-  ),
+  new URL("../fixtures/core-intake-policy.json", import.meta.url),
   "utf8",
 );
 const chapters = JSON.parse(policyBytes).chapters;
