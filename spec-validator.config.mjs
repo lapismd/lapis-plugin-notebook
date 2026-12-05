@@ -74,7 +74,7 @@ export default defineConfig(tableRequirements(), {
     specFirst: {
       mode: "mapped",
       canonicalPattern:
-        "^spec/src/(?:plugins/(?:index|notebook/(?:index|documents|runtime))|spec-governance)\\.md$",
+        "^spec/src/(?:plugins/(?:index|notebook/(?:index|documents|runtime))|spec-governance|dependency-automation)\\.md$",
       ignore: [
         "(^|/)node_modules/",
         "(^|/)(?:dist|build|storybook-static)/",

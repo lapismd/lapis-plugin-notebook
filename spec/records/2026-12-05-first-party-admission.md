@@ -1,0 +1,17 @@
+# All first-party registry admission
+
+The Core-only source policy excluded nine other first-party dependencies.
+The workspace profile now covers all ten external registry packages, the root
+development/peer importer and the Input package peer contract. No dependency
+manifest, lock, resolved version, peer promise or runtime implementation changes.
+
+The source guard checks actual importer coverage, full registry facts and
+independent structural patch deltas. Historical Core fixture and negative
+assertions retain their frozen original policy. Compact slots bind the complete
+graph digest; the separate full table avoids oversized canonical chapters.
+
+Only stable exact/caret/tilde/OR registry ranges are admitted by this source
+checker; unknown syntax requires review. Normal checks, audit, installation,
+build, specification and release gates remain independent. Per operator request,
+GitHub CI owns complete qualification; local execution is for reproductions.
+The coordinator override support and a genuine hosted candidate remain gates.

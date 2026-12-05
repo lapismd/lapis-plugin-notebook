@@ -118,7 +118,7 @@ qualification may retain the documented verified host archives under LPN-SPEC-01
 | LPN-SPEC-002 | Protected package, manifest, source, sub-package, Storybook, validation, and CI changes MUST update an owning canonical chapter in the same Jujutsu change. A trusted dependency-bot PR MAY defer that chapter through the documented candidate exemption, but the combined default-branch result MUST reconcile every mapped chapter before main qualifies. Host plugin-class registration is specified in LN-NB-002 and does not move governance ownership.                                                                                                                                                                                                                                                                                                                                                                                  |
 | LPN-SPEC-003 | Every normative requirement ID MUST be unique and MUST have exactly one verification row with concrete evidence.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | LPN-SPEC-004 | Published package manifests MUST use portable semver ranges and MUST NOT contain `workspace:`, `link:`, `file:`, or machine-specific dependency paths. Registry packages MAY be added when the notebook document model, render layer, or runtime needs them. DuckDB-WASM execution MUST pin `@duckdb/duckdb-wasm` exactly so engine behavior cannot drift independently from its compatibility tests.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| LPN-SPEC-025 | Core development patch intake MUST carry exact registry facts in both owned canonical slots, and an ordinary offline functional check MUST verify the actual candidate, source opt-in and bounded catalog scope while preserving main spec-first and every existing gate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| LPN-SPEC-025 | Compatible first-party registry patch intake MUST cover every active importer, retain public peer contracts and immutable package metadata, bind accurate full-graph facts to source-owned slots and run the offline functional guard outside specification exemptions. Unrelated first-party edges, stale facts, manual prose, unsupported scope and incompatible deltas MUST fail; frozen installation, audit, normal CI and publication gates remain required.                                                                                                                                                                                                                                                                                                                                                                              |
 | LPN-SPEC-026 | Successful owned CI, Pages and version workflow completion MUST notify the dependency coordinator through its pinned trusted verifier. The default-branch caller MUST retain read-only workflow permissions, execute no candidate code and exclude self-triggers. Completion hints MUST NOT qualify CI or grant merge, publication or dependency-write authority.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | LPN-SPEC-027 | Ordinary PR and main quality checks MUST validate the same pinned reviewed version-input guard outside bot specification exemptions. They MUST use the source-owned qualification file without a conditional bot bypass.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | LPN-SPEC-005 | Published LapisMD dependencies MUST resolve through npm semver ranges. Local package source or artifacts MAY replace matching install dependencies through `.pnpmfile.cjs` only when those paths exist; absent local paths and CI MUST retain registry resolution. External repositories MUST NOT become workspace members or mutate dependency `node_modules`. Workspace overrides MUST pin the CodeMirror and Lezer packages used by Storybook shell hosts and MUST converge the published API peer graph (`@lapismd/design-core`, `@lapismd/mira`, `@lapis-notes/ui`) onto one instance so typecheck and runtime observe a single kernel. When dependency automation applies a minimum release age, only the coordinated `@lapismd/*` and `@lapis-notes/*` scopes MAY bypass it; third-party packages MUST retain the updater's quarantine. |
@@ -284,48 +284,30 @@ Its canonical evidence belongs in this chapter and the Notebook index under
 LPN-SPEC-002, including when a trusted dependency PR skipped specification
 checks: main still runs the complete specification and functional gates.
 
-## Bounded Core development intake
+## First-party registry dependency intake
 
-Notebook opts into source-owned canonical preparation for a forward patch of
-its Core development dependency and existing matching registry override.
-The coordinator updates only the managed factual slots in this chapter and the
-Notebook index, after validating the exact admitted source and mechanical lock
-closure. Product code, public peer support, other package identities and release
-authority remain outside that profile. Unknown policy, stale/manual slot edits,
-ambiguous markers and unexpected changes require source review.
+Notebook opts into source-owned canonical preparation for compatible forward
+patches of every published first-party dependency in its active importers.
+LPN-SPEC-025 covers both development and peer facts; peer contracts remain
+unchanged during automatic preparation. Existing exact workspace pins follow
+only fully admitted locked identities. Additions, removals, incompatible ranges,
+manual prose changes and unselected first-party edges require source review.
 
-`check:dependency-intake` is an ordinary portable functional lane in `check`;
-it verifies actual catalog inputs and both managed slots outside bot-exempt
-specification commands. It uses only installed source tools and local history,
-with no network/bootstrap or copied shared renderer. Main spec-first and all
-existing functional, audit, packaging, signing and publication gates remain.
+`check:dependency-intake` remains an ordinary offline functional lane in `check`,
+independent of bot specification exemptions. It checks all active importer
+coverage, current registry facts, immutable package metadata, bounded patch
+deltas and managed source slots. Historical Core-only fixtures and their
+scope, integrity, peer-context and public-contract assertions stay intact.
+Third-party registry closure still requires frozen installation, audit and normal
+CI; settings grant no publication, signing or private-package authority.
 
-The independent catalog comparison retains readable peer-context edges,
-including alternative contexts of the same package/version. Only selected Core
-identities and opaque pnpm context labels are normalized; ambiguous opaque
-associations require review rather than collapsing multiple graph variants.
+<!-- dependency-intake:framework-registry:start -->
 
-<!-- dependency-intake:core-development:start -->
+Current registry dependency coordinates; qualification remains separate.
 
-```json
-{
-  "schemaVersion": 1,
-  "kind": "development-dependency-intake",
-  "dependency": "@lapismd/design-core",
-  "version": "0.13.7",
-  "peer": "^0.9.0 || ^0.10.0 || ^0.13.0",
-  "integrity": "sha512-oJXRalyUybTYYK1wJG++zaEQk2GoRgt4GubMKXmQaSSBTH5senGHxT3dBlvMnKAH0MzpMhlRcDMhCtTGvjPZ0w==",
-  "importers": {
-    ".": {
-      "specifier": "0.13.7",
-      "version": "0.13.7(svelte@5.56.10)(tailwindcss@4.1.12)"
-    }
-  },
-  "policySha256": "548b0f7c7c4c02f2eac7dd4df5b3e8cec6c1c5cfe276fae752de9f3202e3979d"
-}
-```
+Manifest, peer and integrity facts SHA256: `9b955f00a647c9368686e1455939401b91169c8ffb5df2a7969a5f904a93a310`.
 
-<!-- dependency-intake:core-development:end -->
+<!-- dependency-intake:framework-registry:end -->
 
 ## Verified dependency completion
 
