@@ -1,0 +1,106 @@
+[
+  {
+    "source": "directory",
+    "descriptor": {
+      "plugin_id": "lapis-notebook",
+      "id": "list",
+      "version": 1,
+      "description": "List saved notebooks in a directory",
+      "effect": "read_only",
+      "permission": "lapis-notebook:read",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["paths"]
+      },
+      "help": {
+        "command": ["lapis-notebook", "list"],
+        "summary": "List saved notebooks in a directory",
+        "markdown": "Read saved notebook structure. Viewing cells through this operation never executes them.",
+        "examples": ["lapis lapis-notebook list"],
+        "keywords": ["notebook", "cells", "dependencies"],
+        "arguments": [
+          {
+            "flag": "directory",
+            "field": "directory",
+            "description": "Vault-relative directory",
+            "required": false,
+            "json": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "source": "text",
+    "descriptor": {
+      "plugin_id": "lapis-notebook",
+      "id": "inspect",
+      "version": 1,
+      "description": "Inspect saved cells and their dependency graph",
+      "effect": "read_only",
+      "permission": "lapis-notebook:read",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cell_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "path",
+          "revision",
+          "cells",
+          "order",
+          "cycles",
+          "duplicate_definitions"
+        ]
+      },
+      "help": {
+        "command": ["lapis-notebook", "inspect"],
+        "summary": "Inspect saved cells and their dependency graph",
+        "markdown": "Read saved notebook structure. Viewing cells through this operation never executes them.",
+        "examples": [
+          "lapis lapis-notebook inspect --path \"Analysis.notebook.md\""
+        ],
+        "keywords": ["notebook", "cells", "dependencies"],
+        "arguments": [
+          {
+            "flag": "path",
+            "field": "path",
+            "description": "Saved notebook path",
+            "required": true,
+            "json": false
+          },
+          {
+            "flag": "cell-id",
+            "field": "cell_id",
+            "description": "Return source for a particular cell",
+            "required": false,
+            "json": false
+          }
+        ]
+      }
+    }
+  }
+]
