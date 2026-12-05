@@ -25,3 +25,8 @@ Release-history prose is retained verbatim in the dedicated dependency chapter,
 with a link from the index and the canonical runtime version marker preserved.
 The formatted index is32,705 bytes/359 lines; the full dependency chapter is
 4,236 bytes/57 lines. No requirement or size assertion was removed.
+
+The subsequent hosted run reached the same byte limit in the governance chapter
+(50,657 bytes). Its table padding is compacted under a formatting directive,
+preserving all requirements. Every policy-owned chapter is now checked against
+both limits together before pushing; no budget or functional assertion changes.
