@@ -102,5 +102,68 @@
         ]
       }
     }
+  },
+  {
+    "source": "notebook_output",
+    "descriptor": {
+      "plugin_id": "lapis-notebook",
+      "id": "outputs",
+      "version": 1,
+      "description": "Inspect output previously saved for a notebook cell",
+      "effect": "read_only",
+      "permission": "lapis-notebook:read",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "cell_id"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cell_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["path", "revision", "cell_id", "freshness", "outputs"],
+        "properties": {
+          "freshness": {
+            "enum": ["missing", "current", "stale"]
+          },
+          "outputs": {
+            "type": "array"
+          }
+        }
+      },
+      "help": {
+        "command": ["lapis-notebook", "outputs"],
+        "summary": "Inspect saved cell output",
+        "markdown": "Return the last captured output and its freshness against the saved notebook. This operation never executes cells.",
+        "examples": [
+          "lapis lapis-notebook outputs --path \"Analysis.notebook.md\" --cell-id summary"
+        ],
+        "keywords": ["notebook", "outputs", "freshness"],
+        "arguments": [
+          {
+            "flag": "path",
+            "field": "path",
+            "description": "Saved notebook path",
+            "required": true,
+            "json": false
+          },
+          {
+            "flag": "cell-id",
+            "field": "cell_id",
+            "description": "Cell ID in the saved notebook",
+            "required": true,
+            "json": false
+          }
+        ]
+      }
+    }
   }
 ]

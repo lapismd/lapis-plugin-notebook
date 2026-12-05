@@ -210,3 +210,8 @@ the host. Compiler/runtime versions MUST match; existing registry manifests stay
 portable while candidate source qualification uses isolated verified archives.
 
 The headless graph analyzer imports its existing syntax and built-in modules through their host-neutral package exports.
+
+Headless output inspection shares the persisted source hash with the editor.
+The host supplies the bounded persisted state for the selected path and
+cell. The operation classifies a missing capture, a current capture or
+stale output using the complete saved source and persisted cell hashes.
