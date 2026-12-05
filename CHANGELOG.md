@@ -1,5 +1,17 @@
 # Notebook
 
+## 0.3.0
+
+### Minor Changes
+
+- b70b47f: Contribute signed read-only operations to list notebooks and inspect saved cells and dependencies without executing them.
+
+### Patch Changes
+
+- 30639bc: Package the Notebook agent skill for discovery and installation from the enabled vault plugin.
+- a90102e: Expose saved cell outputs and their freshness through the signed Notebook
+  operation catalog on compatible hosts.
+
 ## 0.2.4
 
 ### Patch Changes
