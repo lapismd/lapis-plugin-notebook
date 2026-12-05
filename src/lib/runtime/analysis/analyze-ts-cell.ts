@@ -1,5 +1,5 @@
-import { transformObservableViewof } from "@lapis-notes/notebook-input";
-import { RESERVED_NOTEBOOK_GLOBAL_NAMES } from "@lapis-notes/notebook-stdlib";
+import { transformObservableViewof } from "@lapis-notes/notebook-input/observable-viewof";
+import { RESERVED_NOTEBOOK_GLOBAL_NAMES } from "@lapis-notes/notebook-stdlib/builtins";
 import { typescriptLanguage } from "@codemirror/lang-javascript";
 
 const DECLARATION_RE =

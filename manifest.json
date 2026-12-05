@@ -94,7 +94,22 @@
           "name": "lapis-notebook",
           "directory": "skills/lapis-notebook"
         }
-      ]
+      ],
+      "operations": [
+        {
+          "id": "list",
+          "version": 1
+        },
+        {
+          "id": "inspect",
+          "version": 1
+        }
+      ],
+      "readOperationBundle": {
+        "version": 1,
+        "catalog": "native/notebook-operations.json",
+        "module": "native/notebook-operations.mjs"
+      }
     }
   }
 }

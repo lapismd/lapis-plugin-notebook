@@ -208,3 +208,5 @@ renderer namespace, and clean npm host acceptance MUST resolve it through the
 same public adapter. Bare private compiler aliases MUST NOT be newly admitted in
 the host. Compiler/runtime versions MUST match; existing registry manifests stay
 portable while candidate source qualification uses isolated verified archives.
+
+The headless graph analyzer imports its existing syntax and built-in modules through their host-neutral package exports.

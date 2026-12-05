@@ -35,13 +35,34 @@ const build = spawnSync(
 );
 if (build.status !== 0) process.exit(build.status ?? 1);
 
+const archiveBuild = spawnSync(
+  process.execPath,
+  [
+    path.join(root, "node_modules/vite/bin/vite.js"),
+    "build",
+    "--config",
+    "vite.archive.config.ts",
+  ],
+  { cwd: root, stdio: "inherit" },
+);
+if (archiveBuild.status !== 0) process.exit(archiveBuild.status ?? 1);
+copyFileSync(
+  path.join(root, "operation-catalog.json"),
+  path.join(root, "dist/native/notebook-operations.json"),
+);
+
 const duckdbDist = resolveDuckDbDist();
 const duckdbTarget = path.join(root, "dist/duckdb");
 mkdirSync(duckdbTarget, { recursive: true });
 for (const asset of DUCKDB_ASSETS) {
   copyFileSync(path.join(duckdbDist, asset), path.join(duckdbTarget, asset));
 }
-copyFileSync(path.join(root, "manifest.json"), path.join(root, "dist/manifest.json"));
+copyFileSync(
+  path.join(root, "manifest.json"),
+  path.join(root, "dist/manifest.json"),
+);
 
 const emitted = readdirSync(path.join(root, "dist")).sort();
-console.log(`Plugin bundle written to dist/ (${emitted.length} top-level entries).`);
+console.log(
+  `Plugin bundle written to dist/ (${emitted.length} top-level entries).`,
+);

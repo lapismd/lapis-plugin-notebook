@@ -372,3 +372,10 @@ same-version runtime context is a dependency-edge change and remains blocked.
 The registry archive and npm package include the `lapis-notebook` skill.
 The manifest declares its package-relative directory through `agentSkills`.
 The host discovers the skill through the vault's enabled plugin installation.
+
+## Signed archive reads
+
+The installable Notebook package declares read-only operations to list saved
+notebooks in one directory and inspect the cell structure and dependency
+diagnostics of a saved notebook. The provider uses the same parser and
+analyzer as Notebook and runs without evaluating document code.
