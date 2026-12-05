@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 import { changesFromVcs } from "@lapismd/spec-validator";
+import { identicalLockRepair } from "./identical-lock-repair.mjs";
 
 const core = "@lapismd/design-core";
 const policyPath = ".github/dependency-automation/canonical-intake.json";
@@ -274,6 +275,10 @@ export function checkNotebookCanonicalIntake(root = process.cwd()) {
       { cwd: root, encoding: "utf8", maxBuffer: 3 * 1024 * 1024 },
     );
   const before = Object.fromEntries(inputs.map((p) => [p, base(p)]));
+  before["pnpm-lock.yaml"] = identicalLockRepair(
+    before["pnpm-lock.yaml"],
+    files["pnpm-lock.yaml"],
+  );
   let basePolicyBytes, baseDocuments;
   if (
     JSON.parse(before["package.json"]).devDependencies?.[core] !==

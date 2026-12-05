@@ -352,3 +352,9 @@ runs the same pinned guard in quality CI before a dependency PR can merge, as
 well as before the main version writer obtains its App token.
 
 The installable build stages the single headless notebook read module and its catalog in the signed package.
+
+Historical duplicate lock rows may be repaired only when package/snapshot
+values are structurally identical and the strictly parsed candidate has the
+exact same semantic graph. Conflicting duplicate values, duplicate settings,
+other syntax errors and graph changes remain failures; candidate parsing stays
+strict and no historical audit approval is renewed.
