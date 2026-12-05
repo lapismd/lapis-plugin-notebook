@@ -15,3 +15,8 @@ checker; unknown syntax requires review. Normal checks, audit, installation,
 build, specification and release gates remain independent. Per operator request,
 GitHub CI owns complete qualification; local execution is for reproductions.
 The coordinator override support and a genuine hosted candidate remain gates.
+
+The first rebased hosted run found seven unit failures at the shared chapter
+size boundary: the existing index contained46,928 bytes, mostly table padding.
+A guarded compact Markdown table preserves every requirement while removing
+nonsemantic padding; the32KiB/400-line limit and every assertion remain intact.
