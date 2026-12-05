@@ -20,3 +20,8 @@ The first rebased hosted run found seven unit failures at the shared chapter
 size boundary: the existing index contained46,928 bytes, mostly table padding.
 A guarded compact Markdown table preserves every requirement while removing
 nonsemantic padding; the32KiB/400-line limit and every assertion remain intact.
+
+Release-history prose is retained verbatim in the dedicated dependency chapter,
+with a link from the index and the canonical runtime version marker preserved.
+The formatted index is32,705 bytes/359 lines; the full dependency chapter is
+4,236 bytes/57 lines. No requirement or size assertion was removed.

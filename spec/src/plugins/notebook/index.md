@@ -315,30 +315,12 @@ unchanged selection and interactive cell actions emit none.
 
 On a new resultIdentity generation the adapter MUST recreate only its shared grid to reset local row focus/anchors; same-generation updates, sorting, filtering and Input value replacement MUST retain the existing grid. Focus MUST return to the owning Filters trigger before a focused grid is removed. Shell assertions MUST exercise the shared grid semantics, borders and scrolling rather than removed private DOM-table selectors.
 
-Registry distribution is governed by LPN-SPEC-023. Root `registry.json` owns immutable source media references. The registry receiver opens a one-file submission PR; maintainers merge it into the queue and review the combined publication PR. Installable archives externalize only declared public host modules and bundle other dependencies. Existing npm releases without source metadata are not retrofitted; the next patch release onboards this plugin.
-
 Release package and runtime manifest version: `0.3.0`.
 
-LPN-SPEC-024 adds automatic Changesets version PRs and approved, provenance-backed npm/GitHub publication. A patch Changeset collects registry onboarding and release automation into the next generated version. Private support packages stay at their existing versions and are bundled into the public root package. The first generated patch is 0.2.2 because main already contains the unpublished 0.2.1 preparation. Merging its version PR starts the existing CI lanes before npm-production approval; registry submission follows successful source publication.
+Release automation and historical qualification are recorded in
+[dependency automation](../../dependency-automation.md).
 
-The Node version-tooling preparation preserves LPN-SPEC-024, every private
-support-package version, the public package/runtime identity and the canonical
-version marker above. The root-only validator doctor patch and retirement of a
-withdrawn advisory ignore add no runtime change or release intent. Actual
-whole-recipe proof and final-head CI remain required before guard adoption;
-Node CLI metadata alone does not qualify source-owned helpers.
-
-The pinned shared guard now checks the qualified Node recipe and actual release
-intent before minting version-writer authority. Empty maintenance notes skip
-both the App and Changesets action. Hosted whole-recipe qualification preserves
-runtime ID `lapis-notebook`, all six private manifests and the lock graph;
-source evidence is in `spec/records/2026-11-17-version-runtime-guard.md`.
-
-The maintenance catalog intake uses released Mira 0.2 alongside Core 0.13.2.
-It changes no Notebook runtime ID, execution authority or persisted notebook
-state contract. Complete package and catalog acceptance remain required.
-
-## Current Core development facts
+## Current first-party registry facts
 
 The following managed facts describe prepared registry inputs, not successful
 CI, publication or a new runtime contract. Public peer support remains the
