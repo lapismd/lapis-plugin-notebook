@@ -1,5 +1,9 @@
 # Specification Governance
 
+The Turbo `2.11.14` maintenance update remains development-only; it MUST retain
+all routed validation, runtime, interaction and accessibility gates. Main-branch
+qualification MUST include this mapped chapter without the bot-PR exemption.
+
 The Notebook release includes its declared agent skill in the npm artifact
 and signed registry payload. The registry reproduction test compares the
 packaged skill bytes with the owning source.
