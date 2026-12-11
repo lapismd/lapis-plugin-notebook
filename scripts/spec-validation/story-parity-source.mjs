@@ -66,8 +66,11 @@ export function createSourceModel(readOptional) {
             const call = declaration.init;
             if (
               call?.type === "CallExpression" &&
-              imports.get(call.callee.name)?.source ===
-                "@storybook/addon-svelte-csf"
+              imports.get(call.callee.name)?.name === "defineMeta" &&
+              [
+                "@storybook/addon-svelte-csf",
+                "@storybook/svelte-vite",
+              ].includes(imports.get(call.callee.name)?.source)
             ) {
               component = call.arguments[0]?.properties?.find(
                 (property) => property.key?.name === "component",
