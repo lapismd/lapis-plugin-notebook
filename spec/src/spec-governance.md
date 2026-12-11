@@ -1,5 +1,9 @@
 # Specification Governance
 
+Existing dependency version bumps and lockfile refreshes MAY omit canonical edits
+for every author on PRs and main. Implementation, scripts, dependency identities
+and scope changes retain mapped canonical requirements and all functional gates.
+
 The Notebook release includes its declared agent skill in the npm artifact
 and signed registry payload. The registry reproduction test compares the
 packaged skill bytes with the owning source.
@@ -307,9 +311,8 @@ CI; settings grant no publication, signing or private-package authority.
 
 <!-- dependency-intake:framework-registry:start -->
 
-Current registry dependency coordinates; qualification remains separate.
-
-Manifest, peer and integrity facts SHA256: `9b955f00a647c9368686e1455939401b91169c8ffb5df2a7969a5f904a93a310`.
+Dependency versions and integrity are verified from manifests and lockfiles.
+Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:framework-registry:end -->
 
