@@ -332,9 +332,8 @@ same-version runtime context is a dependency-edge change and remains blocked.
 
 <!-- dependency-intake:framework-registry:start -->
 
-Current registry dependency coordinates; qualification remains separate.
-
-Manifest, peer and integrity facts SHA256: `9b955f00a647c9368686e1455939401b91169c8ffb5df2a7969a5f904a93a310`.
+Dependency versions and integrity are verified from manifests and lockfiles.
+Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:framework-registry:end -->
 
