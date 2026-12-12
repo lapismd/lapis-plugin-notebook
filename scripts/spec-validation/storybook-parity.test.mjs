@@ -21,6 +21,25 @@ const audit = (source, contract = { kind: "application" }, extra = {}) => {
 };
 
 describe("Notebook CSF-Svelte story composition", () => {
+  it("follows the Storybook framework's built-in Svelte CSF factory", () => {
+    expect(
+      audit(
+        story().replaceAll(
+          "@storybook/addon-svelte-csf",
+          "@storybook/svelte-vite",
+        ),
+      ),
+    ).toEqual([]);
+  });
+  it("does not admit another framework import as a metadata factory", () => {
+    expect(
+      audit(
+        story()
+          .replaceAll("@storybook/addon-svelte-csf", "@storybook/svelte-vite")
+          .replaceAll("defineMeta", "anotherFactory"),
+      ),
+    ).not.toEqual([]);
+  });
   it("follows the rendered default component to the public shell", () => {
     expect(audit(story())).toEqual([]);
   });

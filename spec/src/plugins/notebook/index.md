@@ -47,8 +47,9 @@ acceptance against the supported hosts.
 Development tooling includes registry Turbo for the container CI build, quality
 and unit task cache; it adds no runtime dependency or published export.
 
-The qualified third-party maintenance cohort keeps Storybook on `10.6.8`
-(`@storybook/addon-svelte-csf` remains `5.1.6`), CodeMirror lint on `6.9.8`,
+Catalog stories MUST use framework-owned Svelte CSF without the retired addon.
+Story identities, real-component parity and functional gates remain unchanged.
+The retained maintenance cohort uses CodeMirror lint on `6.9.8`,
 TanStack Table Core on `^9.3.1`, Observable Plot on `0.6.19`, and
 `es-module-lexer` on `^3.0.5`. These registry updates do not change Notebook's
 public package, runtime-registration, persistence, or execution contracts.
@@ -61,8 +62,8 @@ exemption.
 The catalog font dependency resolves registry Source Code Pro `5.3.1`.
 Static catalog emission omits compressed-size reporting to fit the existing
 hosted heap budget; catalog contents and interaction/accessibility gates remain
-unchanged. TypeScript remains on `~5.8.3` until its separate major migration
-qualifies the compiler configuration and packed stylesheet consumer.
+unchanged. The compiler MUST satisfy the framework peer range; its configuration and
+packed stylesheet consumer remain qualification gates.
 
 The bounded Core development intake uses the published registry package
 for the root catalog dependency and shared override, with exact current facts

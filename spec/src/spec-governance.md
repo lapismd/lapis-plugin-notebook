@@ -30,8 +30,8 @@ Static catalog builds MUST disable Vite's compressed-size reporting. Computing
 gzip sizes for the complete catalog exhausted the 5 GiB heap in PR #55;
 this reporting-only omission preserves emitted assets and all acceptance lanes.
 
-The reconciled maintenance cohort uses Storybook `10.6.8` and
-`@fontsource-variable/source-code-pro@5.3.1`. The root package and lockfile
+The catalog uses Storybook framework-owned Svelte CSF with the compatible
+TypeScript compiler peer and `@fontsource-variable/source-code-pro@5.3.1`. The root package and lockfile
 changes remain development inputs, with no runtime or public contract change.
 TypeScript 6 is deferred as recorded in `docs/dependency-upgrades.md`;
 compiler and clean-consumer failures remain migration gates.
@@ -347,3 +347,8 @@ values are structurally identical and the strictly parsed candidate has the
 exact same semantic graph. Conflicting duplicate values, duplicate settings,
 other syntax errors and graph changes remain failures; candidate parsing stays
 strict and no historical audit approval is renewed.
+
+LPN-SPEC-012 parity analysis MUST recognize the public framework `defineMeta`
+factory while retaining real rendered-root verification. An unrelated framework
+function MUST NOT establish metadata ownership. LPN-SPEC-006 retains exactly one
+Svelte transform pipeline, complete catalog and fatal-console qualification.

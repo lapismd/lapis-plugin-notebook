@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
   import { expect, userEvent, within } from "storybook/test";
   import NotebookCanvasTable from "../../lib/render/table/NotebookCanvasTable.svelte";
   import Tables from "./NotebookTables.fixture.svelte";

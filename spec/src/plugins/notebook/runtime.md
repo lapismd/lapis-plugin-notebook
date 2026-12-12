@@ -9,6 +9,11 @@ descendants; there is no implicit Observable observer runtime. TypeScript
 cells transpile through a lazily loaded compiler and evaluate in an injected
 scope; SQL cells query DuckDB; Markdown/HTML cells interpolate.
 
+Compiler maintenance retains LN-NB-026/028 lazy loading, import rewriting and
+injected execution scope. The compiler ships in the runtime bundle even though
+its manifest edge is development-scoped; refreshing it requires patch release
+intent and real execution plus clean public-consumer qualification.
+
 Generated outputs are typed, disposable state. They persist through the host
 AppDatabase notebook-state contract — already published end-to-end by the
 shared Rust core (`save_notebook`, `NotebookState`/`NotebookCell`/

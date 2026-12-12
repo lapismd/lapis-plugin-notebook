@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { App } from "@lapis-notes/api";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
   import { expect, waitFor, within } from "storybook/test";
   import { workspaceA11y } from "./workspace-a11y";
   import PluginWorkspaceDemo from "./PluginWorkspaceDemo.svelte";

@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeConfig, searchForWorkspaceRoot } from "vite";
 
-import { notebookPackagesPlugin } from "../scripts/vite-notebook-packages";
+import { notebookPackagesPlugin } from "../scripts/vite-notebook-packages.ts";
 
 const storybookDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(storybookDir, "..");
@@ -86,7 +86,6 @@ const config: StorybookConfig = {
     },
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
-    "@storybook/addon-svelte-csf",
     "@storybook/addon-themes",
     "@storybook/addon-vitest",
   ],
@@ -157,7 +156,6 @@ const config: StorybookConfig = {
           "bits-ui",
           "@lapismd/design-core > bits-ui",
           "@internationalized/date",
-          "storybook > @testing-library/dom",
           "react",
           "react-dom",
           "react-dom/client",
