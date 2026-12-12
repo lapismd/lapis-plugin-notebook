@@ -1,3 +1,9 @@
+LPN-SPEC-024 npm verification MUST tolerate metadata and tarball 404 staging
+within a bounded 240-attempt, five-second propagation window (under20minutes). Other HTTP errors,
+coordinate/integrity mismatches and missing provenance remain fatal. A publish
+command failure MUST NOT be replayed automatically: only exact immutable
+artifact verification and the clean frozen consumer MAY establish success.
+
 # Specification Governance
 
 Existing dependency version bumps and lockfile refreshes MAY omit canonical edits
@@ -98,6 +104,7 @@ environment-only token configuration MUST fail the release-pipeline regression.
 
 The source-qualified Node 24 guard MUST validate exact Changesets, package
 manager, formatter-absence and imported recipe inputs before App minting.
+Local checks MUST verify all imported recipe file hashes.
 Its actual release-plan detection MUST skip both writer token minting and the
 Changesets action when empty maintenance notes create no release/dependency
 rewrite intent; unknown input or planner drift MUST fail closed.
