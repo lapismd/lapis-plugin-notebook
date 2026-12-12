@@ -316,7 +316,7 @@ unchanged selection and interactive cell actions emit none.
 
 On a new resultIdentity generation the adapter MUST recreate only its shared grid to reset local row focus/anchors; same-generation updates, sorting, filtering and Input value replacement MUST retain the existing grid. Focus MUST return to the owning Filters trigger before a focused grid is removed. Shell assertions MUST exercise the shared grid semantics, borders and scrolling rather than removed private DOM-table selectors.
 
-Release package and runtime manifest version: `0.3.0`.
+Release package and runtime manifest version: `0.3.1`.
 
 Release automation and historical qualification are recorded in
 [dependency automation](../../dependency-automation.md).
