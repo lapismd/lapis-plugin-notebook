@@ -1,5 +1,11 @@
 # Notebook
 
+## 0.3.1
+
+### Patch Changes
+
+- 3e6a5fc: Use the supported TypeScript 5.9 compiler in Notebook bundles and migrate the catalog to Storybook's framework-owned Svelte CSF while retaining the existing execution and public package contracts.
+
 ## 0.3.0
 
 ### Minor Changes
