@@ -20,8 +20,11 @@ import {
   repository,
   run,
   validateIdentity,
-  verifyPublishedArtifact,
 } from "./release-candidate.mjs";
+import {
+  awaitPublishedArtifact,
+  publishWithVerification,
+} from "./release-availability.mjs";
 
 export function shouldPublish({ pendingChangesets, existing }) {
   return !pendingChangesets && !existing;
@@ -90,21 +93,7 @@ export async function plan(root = process.cwd()) {
 
 export async function verify(root = process.cwd(), fetchImpl = fetch) {
   const { candidate } = await loadCandidate(root);
-  let metadata;
-  for (let attempt = 0; attempt < 12; attempt++) {
-    metadata = await registryVersion(candidate.version, fetchImpl);
-    if (metadata) break;
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
-  if (!metadata) throw Error("Published npm version is not downloadable");
-  const response = await fetchImpl(metadata.dist.tarball);
-  if (!response.ok)
-    throw Error(`npm archive request failed: ${response.status}`);
-  verifyPublishedArtifact(
-    candidate,
-    metadata,
-    Buffer.from(await response.arrayBuffer()),
-  );
+  const { metadata } = await awaitPublishedArtifact(candidate, { fetchImpl });
   const consumer = await mkdtemp(
     join(tmpdir(), "lapis-notebook-release-consumer-"),
   );
@@ -192,20 +181,24 @@ export async function publish(root = process.cwd()) {
     throw Error(
       "Existing GitHub release targets another source; publish a new patch",
     );
-  if (!existing)
-    run(
-      "npm",
-      [
-        "publish",
-        path,
-        "--access=public",
-        "--provenance",
-        "--tag=latest",
-        "--ignore-scripts",
-      ],
-      { cwd: root },
-    );
-  await verify(root);
+  await publishWithVerification(
+    () => {
+      if (!existing)
+        run(
+          "npm",
+          [
+            "publish",
+            path,
+            "--access=public",
+            "--provenance",
+            "--tag=latest",
+            "--ignore-scripts",
+          ],
+          { cwd: root },
+        );
+    },
+    () => verify(root),
+  );
   if (!release)
     run(
       "gh",

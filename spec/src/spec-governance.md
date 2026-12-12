@@ -1,3 +1,9 @@
+LPN-SPEC-024 npm verification MUST tolerate metadata and tarball 404 staging
+within a bounded 240-attempt, five-second propagation window (under20minutes). Other HTTP errors,
+coordinate/integrity mismatches and missing provenance remain fatal. A publish
+command failure MUST NOT be replayed automatically: only exact immutable
+artifact verification and the clean frozen consumer MAY establish success.
+
 # Specification Governance
 
 Existing dependency version bumps and lockfile refreshes MAY omit canonical edits
