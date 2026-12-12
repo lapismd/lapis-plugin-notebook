@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
@@ -38,9 +39,16 @@ describe("Notebook dependency completion", () => {
     expect(q.workspacePolicy.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(q.files["pnpm-workspace.yaml"]).toBeUndefined();
     expect(Object.keys(q.files).sort()).toEqual([
+      "scripts/release-availability.mjs",
       "scripts/release-candidate.mjs",
       "scripts/release.mjs",
     ]);
+    for (const [file, hash] of Object.entries(q.files))
+      expect(hash).toBe(
+        createHash("sha256")
+          .update(readFileSync(new URL(`../${file}`, import.meta.url)))
+          .digest("hex"),
+      );
   });
   it("uses only the pinned trusted verifier after successful owned workflows", () => {
     const workflow = parse(

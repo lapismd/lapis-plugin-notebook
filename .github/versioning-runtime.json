@@ -9,8 +9,9 @@
     "release:version": "node scripts/release.mjs version"
   },
   "files": {
-    "scripts/release.mjs": "0e21c80d9580927f61f2faa8f155d4b2f5d343a505227b1174ed6cba4c82e28f",
-    "scripts/release-candidate.mjs": "7f2bbebf7f9a6fdaf150044ca35da5ac1302a4515c4459a73e83053cc66a5e40"
+    "scripts/release.mjs": "1d4bc509edab5778f16ba7cb555b0d122f157729c0bc00b693e9a9ab3caec394",
+    "scripts/release-candidate.mjs": "7f2bbebf7f9a6fdaf150044ca35da5ac1302a4515c4459a73e83053cc66a5e40",
+    "scripts/release-availability.mjs": "c6ba6338eec261c85ffbe3b972eb3c2078698f1f4e6d36f93b6ff1741f8588e4"
   },
   "workspacePolicy": {
     "schemaVersion": 1,

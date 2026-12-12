@@ -104,6 +104,7 @@ environment-only token configuration MUST fail the release-pipeline regression.
 
 The source-qualified Node 24 guard MUST validate exact Changesets, package
 manager, formatter-absence and imported recipe inputs before App minting.
+Local checks MUST verify all imported recipe file hashes.
 Its actual release-plan detection MUST skip both writer token minting and the
 Changesets action when empty maintenance notes create no release/dependency
 rewrite intent; unknown input or planner drift MUST fail closed.
